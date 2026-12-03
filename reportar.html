@@ -3,80 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Listado de casos de animales rescatados registrados en el sistema.">
-  <title>Casos registrados | Control de Rescate y Adopción</title>
+  <meta name="description" content="Formulario para reportar un nuevo animal rescatado.">
+  <title>Reportar rescate | Control de Rescate y Adopción</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
     <img src="assets/img/logo.png" alt="Logotipo del refugio" width="80" height="80">
     <h1>Control de Rescate y Adopción Animal</h1>
-    <p>Listado de casos registrados</p>
+    <p>Reporte de un nuevo animal rescatado</p>
   </header>
 
   <nav aria-label="Menú principal">
     <ul>
       <li><a href="index.html">Inicio</a></li>
-      <li><a href="reportar.html">Reportar rescate</a></li>
-      <li><a href="rescates.html" aria-current="page">Casos registrados</a></li>
+      <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
+      <li><a href="rescates.html">Casos registrados</a></li>
     </ul>
   </nav>
 
   <main>
     <section>
-      <h2>Casos de rescate</h2>
-      <p>Consulte los animales rescatados y su nivel de urgencia médica.</p>
+      <h2>Registrar nuevo caso</h2>
+      <p>Complete todos los campos marcados como obligatorios (*).</p>
 
       <article>
-        <h3>Tabla de casos</h3>
-        <table border="1">
-          <caption>Animales rescatados registrados</caption>
-          <thead>
-            <tr>
-              <th scope="col">N.°</th>
-              <th scope="col">Título del caso</th>
-              <th scope="col">Categoría</th>
-              <th scope="col">Lugar</th>
-              <th scope="col">Fecha</th>
-              <th scope="col">Urgencia</th>
-              <th scope="col">Descripción</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1</th>
-              <td>Perrito callejero Av. Principal</td>
-              <td>Perros</td>
-              <td>Av. Principal</td>
-              <td><time datetime="2026-10-20">20/10/2026</time></td>
-              <td>Alta</td>
-              <td>Herida en la pata trasera, deshidratado.</td>
-            </tr>
-            <tr>
-              <th scope="row">2</th>
-              <td>Gatita del parque</td>
-              <td>Gatos</td>
-              <td>Parque Central</td>
-              <td><time datetime="2026-10-22">22/10/2026</time></td>
-              <td>Media</td>
-              <td>Desnutrición leve, se encontró sola.</td>
-            </tr>
-            <tr>
-              <th scope="row">3</th>
-              <td>Ave herida</td>
-              <td>Fauna Silvestre</td>
-              <td>Sector El Bosque</td>
-              <td><time datetime="2026-10-25">25/10/2026</time></td>
-              <td>Baja</td>
-              <td>Ala lastimada, puede caminar y alimentarse.</td>
-            </tr>
-          </tbody>
-        </table>
-      </article>
+        <h3>Formulario de ingreso</h3>
+        <form action="#" method="post">
 
-      <article>
-        <h3>Registrar otro caso</h3>
-        <p><a href="reportar.html">Ir al formulario de reporte</a></p>
+          <fieldset>
+            <legend>Datos del caso</legend>
+
+            <p>
+              <label for="titulo">Título del caso o nombre provisional *</label><br>
+              <input type="text" id="titulo" name="titulo" maxlength="60"
+                     placeholder="Ej: Perrito callejero Av. Principal" required>
+            </p>
+
+            <p>
+              <label for="categoria">Categoría *</label><br>
+              <select id="categoria" name="categoria" required>
+                <option value="">-- Seleccione una categoría --</option>
+                <option value="perros">Perros</option>
+                <option value="gatos">Gatos</option>
+                <option value="fauna-silvestre">Fauna Silvestre</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="ubicacion">Lugar donde fue encontrado *</label><br>
+              <input type="text" id="ubicacion" name="ubicacion" maxlength="100" required>
+            </p>
+
+            <p>
+              <label for="fecha">Fecha del rescate *</label><br>
+              <input type="date" id="fecha" name="fecha" required>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Nivel de urgencia médica *</legend>
+
+            <p>
+              <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
+              <label for="urgencia-alta">Alta</label>
+            </p>
+            <p>
+              <input type="radio" id="urgencia-media" name="urgencia" value="media">
+              <label for="urgencia-media">Media</label>
+            </p>
+            <p>
+              <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
+              <label for="urgencia-baja">Baja</label>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Estado del animal</legend>
+
+            <p>
+              <label for="descripcion">Descripción detallada del estado en que se encontró *</label><br>
+              <textarea id="descripcion" name="descripcion" rows="6" cols="50"
+                        maxlength="500" required></textarea>
+            </p>
+          </fieldset>
+
+          <p>
+            <button type="submit">Registrar rescate</button>
+            <button type="reset">Limpiar formulario</button>
+          </p>
+
+        </form>
       </article>
     </section>
   </main>
