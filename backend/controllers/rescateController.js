@@ -1,23 +1,58 @@
 ﻿const modelo = require('../models/rescateModel');
 
+const categorias = ['Perro', 'Gato', 'Silvestre'];
+const urgencias = ['Alta', 'Media', 'Baja'];
 const estados = [
-    'Pendiente',
-    'En proceso',
     'Rescatado',
+    'En Tratamiento',
+    'En Adopción',
     'Adoptado'
 ];
 
 const validarDatos = (datos) => {
-    if (!datos || !datos.especie ||
-        !datos.ubicacion || !datos.descripcion) {
-        return 'Especie, ubicacion y descripcion son obligatorios';
+    if (!datos || typeof datos.titulo !== 'string' ||
+        !datos.titulo.trim() || datos.titulo.length > 100) {
+        return 'El titulo es obligatorio y admite hasta 100 caracteres';
     }
 
-    if (datos.estado && !estados.includes(datos.estado)) {
+    if (typeof datos.descripcion !== 'string' ||
+        !datos.descripcion.trim()) {
+        return 'La descripcion es obligatoria';
+    }
+
+    if (!categorias.includes(datos.categoria)) {
+        return 'Categoria no valida';
+    }
+
+    if (!urgencias.includes(datos.urgencia)) {
+        return 'Urgencia no valida';
+    }
+
+    if (!estados.includes(datos.estado)) {
         return 'Estado no valido';
     }
 
+    const camposOpcionales = {
+        raza: 100,
+        ubicacion: 200,
+        responsable: 100
+    };
+
+    for (const [campo, limite] of Object.entries(camposOpcionales)) {
+        if (datos[campo] != null &&
+            (typeof datos[campo] !== 'string' ||
+            datos[campo].length > limite)) {
+            return 'Campo no valido: ' + campo;
+        }
+    }
+
     return null;
+};
+
+const idValido = (id) => {
+    return /^\d+$/.test(id) &&
+        Number(id) > 0 &&
+        Number(id) <= 2147483647;
 };
 
 const listar = async (req, res) => {
@@ -33,6 +68,12 @@ const listar = async (req, res) => {
 
 const buscar = async (req, res) => {
     try {
+        if (!idValido(req.params.id)) {
+            return res.status(400).json({
+                mensaje: 'ID no valido'
+            });
+        }
+
         const rescate = await modelo.obtenerRescatePorId(req.params.id);
 
         if (!rescate) {
@@ -70,11 +111,17 @@ const crear = async (req, res) => {
 
 const actualizar = async (req, res) => {
     try {
+        if (!idValido(req.params.id)) {
+            return res.status(400).json({
+                mensaje: 'ID no valido'
+            });
+        }
+
         const errorDatos = validarDatos(req.body);
 
-        if (errorDatos || !req.body.estado) {
+        if (errorDatos) {
             return res.status(400).json({
-                mensaje: errorDatos || 'El estado es obligatorio'
+                mensaje: errorDatos
             });
         }
 
@@ -99,6 +146,12 @@ const actualizar = async (req, res) => {
 
 const eliminar = async (req, res) => {
     try {
+        if (!idValido(req.params.id)) {
+            return res.status(400).json({
+                mensaje: 'ID no valido'
+            });
+        }
+
         const rescate = await modelo.eliminarRescate(req.params.id);
 
         if (!rescate) {

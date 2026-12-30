@@ -16,49 +16,51 @@ const obtenerRescatePorId = async (id) => {
 };
 
 const crearRescate = async (datos) => {
-    const {
-        nombre_animal, especie, raza, ubicacion,
-        descripcion, estado, responsable
-    } = datos;
-
     const resultado = await pool.query(
         `INSERT INTO rescates
-        (nombre_animal, especie, raza, ubicacion,
-        descripcion, estado, responsable)
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        (titulo, descripcion, categoria, urgencia, estado,
+        raza, ubicacion, responsable)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         RETURNING *`,
         [
-            nombre_animal, especie, raza, ubicacion,
-            descripcion, estado || 'Pendiente', responsable
+            datos.titulo,
+            datos.descripcion,
+            datos.categoria,
+            datos.urgencia,
+            datos.estado,
+            datos.raza ?? null,
+            datos.ubicacion ?? null,
+            datos.responsable ?? null
         ]
     );
-
     return resultado.rows[0];
 };
 
 const actualizarRescate = async (id, datos) => {
-    const {
-        nombre_animal, especie, raza, ubicacion,
-        descripcion, estado, responsable
-    } = datos;
-
     const resultado = await pool.query(
         `UPDATE rescates SET
-        nombre_animal = $1,
-        especie = $2,
-        raza = $3,
-        ubicacion = $4,
-        descripcion = $5,
-        estado = $6,
-        responsable = $7
-        WHERE id = $8
+        titulo = $1,
+        descripcion = $2,
+        categoria = $3,
+        urgencia = $4,
+        estado = $5,
+        raza = COALESCE($6, raza),
+        ubicacion = COALESCE($7, ubicacion),
+        responsable = COALESCE($8, responsable)
+        WHERE id = $9
         RETURNING *`,
         [
-            nombre_animal, especie, raza, ubicacion,
-            descripcion, estado, responsable, id
+            datos.titulo,
+            datos.descripcion,
+            datos.categoria,
+            datos.urgencia,
+            datos.estado,
+            datos.raza ?? null,
+            datos.ubicacion ?? null,
+            datos.responsable ?? null,
+            id
         ]
     );
-
     return resultado.rows[0];
 };
 
