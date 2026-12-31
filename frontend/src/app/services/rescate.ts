@@ -1,5 +1,6 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 export interface DatosRescate {
   titulo: string;
@@ -22,7 +23,7 @@ export interface CasoRescate extends DatosRescate {
 })
 export class Rescate {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/rescates';
+  private apiUrl = environment.apiUrl;
 
   listar() {
     return this.http.get<CasoRescate[]>(this.apiUrl);
@@ -44,3 +45,4 @@ export class Rescate {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/${id}`);
   }
 }
+
