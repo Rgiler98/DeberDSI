@@ -1,0 +1,82 @@
+﻿<section>
+  <h2>Casos de rescate</h2>
+  <p>Consulte y gestione los animales registrados en el sistema.</p>
+
+  <article>
+    <h3>Listado de animales rescatados</h3>
+
+    @if (mensaje()) {
+      <p class="exito" role="status">{{ mensaje() }}</p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+      <button (click)="cargarCasos()">Reintentar</button>
+    }
+
+    @if (cargando()) {
+      <p>Cargando casos registrados...</p>
+    } @else if (casos().length > 0) {
+      <div class="tabla-contenedor">
+        <table>
+          <caption>Animales registrados: {{ casos().length }}</caption>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Animal</th>
+              <th>Categoría</th>
+              <th>Ubicación</th>
+              <th>Fecha</th>
+              <th>Urgencia</th>
+              <th>Estado</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (caso of casos(); track caso.id) {
+              <tr>
+                <th scope="row">{{ caso.id }}</th>
+                <td>{{ caso.titulo }}</td>
+                <td>{{ caso.categoria }}</td>
+                <td>{{ caso.ubicacion || 'Sin ubicación' }}</td>
+                <td>
+                  {{ caso.fecha_rescate ? (caso.fecha_rescate | date:'dd/MM/yyyy':'UTC') : 'Sin fecha' }}
+                </td>
+
+                <td
+                  [class.urgencia-alta]="caso.urgencia === 'Alta'"
+                  [class.urgencia-media]="caso.urgencia === 'Media'"
+                  [class.urgencia-baja]="caso.urgencia === 'Baja'">
+                  {{ caso.urgencia }}
+                </td>
+
+                <td>{{ caso.estado }}</td>
+                <td class="descripcion">{{ caso.descripcion }}</td>
+
+                <td>
+                  <a class="editar" [routerLink]="['/reportar', caso.id]">Editar</a>
+<button class="eliminar"
+                          (click)="eliminar(caso)"
+                          [disabled]="eliminando() !== null">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!error()) {
+      <p>No existen rescates registrados.</p>
+    }
+  </article>
+
+  <article>
+    <h3>Registrar otro caso</h3>
+    <a routerLink="/reportar">Ir al formulario de reporte</a>
+  </article>
+</section>
+

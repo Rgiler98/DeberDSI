@@ -1,0 +1,116 @@
+﻿<section>
+  <h2>{{ id() !== null ? 'Editar rescate' : 'Registrar nuevo caso' }}</h2>
+  <p>Complete todos los campos marcados como obligatorios (*).</p>
+
+  <article>
+    <h3>{{ id() !== null ? 'Actualizar información' : 'Formulario de ingreso' }}</h3>
+
+    @if (cargando()) {
+  <p>Cargando información del rescate...</p>
+} @else if (cargaFallida()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else {
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+      <fieldset>
+        <legend>Datos del caso</legend>
+
+        <p>
+          <label for="titulo">Nombre del animal o título *</label>
+          <input id="titulo" type="text" formControlName="titulo"
+                 maxlength="60" placeholder="Ej: Toby" required>
+        </p>
+
+        <p>
+          <label for="categoria">Categoría *</label>
+          <select id="categoria" formControlName="categoria" required>
+            <option value="">Seleccione una categoría</option>
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+            <option value="Silvestre">Fauna silvestre</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="raza">Raza</label>
+          <input id="raza" type="text" formControlName="raza" maxlength="100">
+        </p>
+
+        <p>
+          <label for="ubicacion">Lugar donde fue encontrado *</label>
+          <input id="ubicacion" type="text"
+                 formControlName="ubicacion" maxlength="100" required>
+        </p>
+
+        <p>
+          <label for="responsable">Responsable del rescate</label>
+          <input id="responsable" type="text"
+                 formControlName="responsable" maxlength="100">
+        </p>
+
+        <p>{{ id() !== null ? 'La fecha original se conserva.' : 'La fecha de registro se asignará automáticamente.' }}</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Nivel de urgencia médica *</legend>
+
+        <p>
+          <input type="radio" id="alta" formControlName="urgencia" value="Alta">
+          <label for="alta">Alta</label>
+        </p>
+
+        <p>
+          <input type="radio" id="media" formControlName="urgencia" value="Media">
+          <label for="media">Media</label>
+        </p>
+
+        <p>
+          <input type="radio" id="baja" formControlName="urgencia" value="Baja">
+          <label for="baja">Baja</label>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Estado del animal</legend>
+
+        <p>
+          <label for="estado">Estado actual *</label>
+          <select id="estado" formControlName="estado">
+            <option value="Rescatado">Rescatado</option>
+            <option value="En Tratamiento">En Tratamiento</option>
+            <option value="En Adopción">En Adopción</option>
+            <option value="Adoptado">Adoptado</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="descripcion">Descripción detallada *</label>
+          <textarea id="descripcion" formControlName="descripcion"
+                    rows="5" maxlength="500" required></textarea>
+        </p>
+      </fieldset>
+
+      @if (mensaje()) {
+        <p class="exito" role="status">{{ mensaje() }}</p>
+      }
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <p>
+        <button type="submit" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : (id() !== null ? 'Guardar cambios' : 'Registrar rescate') }}
+        </button>
+
+        <button type="button" class="secundario"
+                (click)="limpiar()" [disabled]="guardando()">
+          {{ id() !== null ? 'Restaurar datos' : 'Limpiar formulario' }}
+        </button>
+      </p>
+    </form>
+}
+<p><a routerLink="/rescates">Volver a casos registrados</a></p>
+  </article>
+</section>
+

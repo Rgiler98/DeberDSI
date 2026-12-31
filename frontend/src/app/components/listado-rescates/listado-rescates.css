@@ -1,0 +1,51 @@
+﻿table {
+  min-width: 950px;
+}
+
+.descripcion {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.eliminar {
+  background-color: #c62828;
+  font-size: 0.85rem;
+}
+
+.eliminar:hover {
+  background-color: #8e0000;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.exito {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.error {
+  background: #f8d7da;
+  color: #842029;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.editar {
+  display: inline-block;
+  background: #2e7d32;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.editar:hover {
+  background: #1b5e20;
+}

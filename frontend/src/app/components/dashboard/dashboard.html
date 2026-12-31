@@ -1,0 +1,46 @@
+﻿<section>
+  <h2>Bienvenido al refugio</h2>
+  <p>
+    Esta plataforma permite registrar y dar seguimiento a los animales
+    rescatados, desde su reporte inicial hasta su adopción responsable.
+  </p>
+</section>
+
+<section>
+  <h2>Resumen del refugio</h2>
+
+  @if (cargando()) {
+    <p>Cargando información del sistema...</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button (click)="cargarDatos()">Reintentar</button>
+  } @else {
+    <div class="tarjetas">
+      <article>
+        <h3>Casos registrados</h3>
+        <strong class="numero">{{ total() }}</strong>
+        <p>Total de animales registrados.</p>
+      </article>
+
+      <article>
+        <h3>Casos urgentes</h3>
+        <strong class="numero urgencia-alta">{{ urgentes() }}</strong>
+        <p>Animales con urgencia médica alta.</p>
+      </article>
+
+      <article>
+        <h3>Adopciones</h3>
+        <strong class="numero">{{ adoptados() }}</strong>
+        <p>Animales entregados en adopción.</p>
+      </article>
+    </div>
+  }
+</section>
+
+<section>
+  <h2>¿Qué deseas hacer?</h2>
+  <ul>
+    <li><a routerLink="/reportar">Reportar un nuevo animal rescatado</a></li>
+    <li><a routerLink="/rescates">Consultar el listado de casos</a></li>
+  </ul>
+</section>
