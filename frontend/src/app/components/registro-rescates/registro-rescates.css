@@ -1,0 +1,22 @@
+﻿.exito {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.error {
+  background: #f8d7da;
+  color: #842029;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.secundario {
+  background-color: #757575;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

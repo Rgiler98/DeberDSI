@@ -1,0 +1,23 @@
+﻿<header>
+  <img src="assets/img/logo.png" alt="Logotipo del refugio" width="80">
+  <h1>Control de Rescate y Adopción Animal</h1>
+  <p>Sistema de gestión del refugio</p>
+</header>
+
+<nav aria-label="Menú principal">
+  <ul>
+    <li>
+      <a routerLink="/" routerLinkActive="activo"
+         [routerLinkActiveOptions]="{exact: true}"
+         ariaCurrentWhenActive="page">Inicio</a>
+    </li>
+    <li>
+      <a routerLink="/reportar" routerLinkActive="activo"
+         ariaCurrentWhenActive="page">Reportar rescate</a>
+    </li>
+    <li>
+      <a routerLink="/rescates" routerLinkActive="activo"
+         ariaCurrentWhenActive="page">Casos registrados</a>
+    </li>
+  </ul>
+</nav>
