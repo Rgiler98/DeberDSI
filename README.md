@@ -116,3 +116,58 @@ feature/backend-api
 
 ![Prueba POST exitosa](docs/evidencias-actividad8/04-post.webp)
 
+
+## Actividad 9 - Integración Full Stack y Despliegue
+
+### Descripción
+
+Sistema web para el control de rescate y adopción animal, desarrollado mediante una arquitectura Full Stack.
+
+### Tecnologías utilizadas
+
+- Frontend: Angular, TypeScript, HTML y CSS.
+- Backend: Node.js y Express.
+- Base de datos: PostgreSQL.
+- Comunicación: API REST y peticiones HTTP asíncronas.
+- Control de versiones: Git y GitHub.
+- Despliegue: Render.
+
+### Funcionalidades
+
+- Dashboard con estadísticas de rescates.
+- Registro de nuevos animales.
+- Consulta de casos registrados.
+- Edición y eliminación de registros.
+- Validación de formularios.
+- Diseño adaptable a dispositivos móviles.
+
+### Despliegue en la nube
+
+- Aplicación: https://rescate-animal-web.onrender.com
+- API REST: https://rescate-animal-api-tsta.onrender.com/api/rescates
+- Base de datos: PostgreSQL en Render mediante conexión interna.
+
+### Pruebas realizadas
+
+| Operación | Método HTTP | Resultado |
+|---|---|---|
+| Registrar | POST | Exitoso |
+| Consultar | GET | Exitoso |
+| Actualizar | PUT | Exitoso |
+| Eliminar | DELETE | Exitoso |
+
+Las operaciones CRUD fueron comprobadas en el entorno local y en la nube.
+
+### Seguridad y alcance
+
+Las credenciales de conexión se administran mediante variables de entorno y no se publican en GitHub.
+
+El sistema es una demostración académica sin autenticación. Se utiliza información ficticia.
+
+El alojamiento gratuito puede presentar demoras por inactividad y la base de datos tiene una vigencia de 30 días.
+
+### Autor
+
+Rodolfo Giler
+Universidad Técnica de Manabí
+Carrera de Tecnologías de la Información
